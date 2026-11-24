@@ -17,6 +17,7 @@ import (
 	clconfig "github.com/flare-foundation/flare-system-client/client/config"
 	"github.com/flare-foundation/flare-system-client/client/epoch"
 	"github.com/flare-foundation/flare-system-client/config"
+	"github.com/flare-foundation/flare-system-client/utils/chain"
 	"github.com/stretchr/testify/require"
 )
 
@@ -135,7 +136,7 @@ func TestSetGasEnforcesPriorityFeeCap(t *testing.T) {
 
 		require.Zero(t, maximal.Cmp(txOpts.GasTipCap), "tip must be capped to maximal, got %s", txOpts.GasTipCap)
 		// GasFeeCap = baseFee*BaseFeeMultiplier + cappedTip
-		wantFeeCap := new(big.Int).Add(new(big.Int).Mul(baseFee, big.NewInt(4)), maximal)
+		wantFeeCap := chain.MarkFeeCap(new(big.Int).Add(new(big.Int).Mul(baseFee, big.NewInt(4)), maximal))
 		require.Zero(t, wantFeeCap.Cmp(txOpts.GasFeeCap), "fee cap must be base*mult + tip, got %s want %s", txOpts.GasFeeCap, wantFeeCap)
 	})
 

@@ -406,6 +406,7 @@ func prepareAndSignType2(gasConfig *config.Gas, privateKey *ecdsa.PrivateKey, ch
 	gasTipCap := cfg.EnforceMaxPriorityFeeCaps(wantedTipCap)
 
 	gasFeeCap.Add(gasFeeCap, gasTipCap)
+	gasFeeCap = MarkFeeCap(gasFeeCap)
 
 	logger.Debugf("built tx nonce=%d tx_type=2 gas_limit=%d base_fee_gwei=%s tip_cap_gwei=%s%s fee_cap_gwei=%s (base fee from %s)",
 		nonce, gasLimit, utils.Gwei(baseFeePerGas), utils.Gwei(gasTipCap),
