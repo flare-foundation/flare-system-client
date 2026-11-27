@@ -360,7 +360,7 @@ func SetGas(ctx context.Context, txOptions *bind.TransactOpts, client *ethclient
 
 		gasFeeCap.Add(gasFeeCap, tipCap)
 
-		txOptions.GasFeeCap = gasFeeCap
+		txOptions.GasFeeCap = chain.MarkFeeCap(gasFeeCap)
 		txOptions.GasTipCap = tipCap
 
 		return nil
